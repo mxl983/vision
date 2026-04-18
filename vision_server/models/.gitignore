@@ -1,0 +1,8 @@
+# Large / legacy weights — keep out of git by default.
+*.xml
+*.bin
+*.onnx
+*.pth
+*.pt
+# Ship default Video Depth Anything metric checkpoint in-repo (portable clone).
+!metric_video_depth_anything_vitb.pth

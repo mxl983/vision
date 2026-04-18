@@ -1,0 +1,12 @@
+# Legacy Node bridge (not used; may contain root-owned files from Docker)
+server/
+
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Vendored upstream (tracked); ignore bytecode only.
+third_party/**/__pycache__/
+third_party/**/*.py[cod]

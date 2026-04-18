@@ -1,0 +1,45 @@
+services:
+  vision_server:
+    build:
+      context: .
+      dockerfile: vision_server/Dockerfile
+    container_name: vision_server
+    restart: unless-stopped
+    environment:
+      VISION_INPUT_MODE: ${VISION_INPUT_MODE:-whep}
+      VISION_WHEP_URL: ${VISION_WHEP_URL:-https://rover.tail9d0237.ts.net:8889/cam/whep}
+      VISION_WHEP_INSECURE_TLS: ${VISION_WHEP_INSECURE_TLS:-true}
+      VISION_RTSP_URL: ${VISION_RTSP_URL:-rtsp://host.docker.internal:8554/cam}
+      VISION_WS_PUSH_HZ: ${VISION_WS_PUSH_HZ:-15}
+      VISION_TARGET_FPS: ${VISION_TARGET_FPS:-12}
+      VISION_MAX_QUEUE_SIZE: ${VISION_MAX_QUEUE_SIZE:-2}
+      VISION_LOG_EVERY_N_UPDATES: ${VISION_LOG_EVERY_N_UPDATES:-15}
+      VISION_VERBOSE_AIORTC_H264: ${VISION_VERBOSE_AIORTC_H264:-false}
+      VISION_RECONNECT_MIN_SECONDS: ${VISION_RECONNECT_MIN_SECONDS:-0.5}
+      VISION_RECONNECT_MAX_SECONDS: ${VISION_RECONNECT_MAX_SECONDS:-5}
+      VISION_DEPTH_DEBUG: ${VISION_DEPTH_DEBUG:-true}
+      VISION_DEPTH_DEBUG_MJPEG_FPS: ${VISION_DEPTH_DEBUG_MJPEG_FPS:-30}
+      VISION_DEPTH_DEBUG_MAX_WIDTH: ${VISION_DEPTH_DEBUG_MAX_WIDTH:-640}
+      VISION_DEPTH_DEBUG_JPEG_QUALITY: ${VISION_DEPTH_DEBUG_JPEG_QUALITY:-82}
+      VISION_DEPTH_DEBUG_SPLIT: ${VISION_DEPTH_DEBUG_SPLIT:-true}
+      VISION_DEPTH_DEBUG_DISPLAY_MODE: ${VISION_DEPTH_DEBUG_DISPLAY_MODE:-fixed}
+      VISION_VIDEO_DEPTH_CHECKPOINT: ${VISION_VIDEO_DEPTH_CHECKPOINT:-/models/metric_video_depth_anything_vitb.pth}
+      VISION_VIDEO_DEPTH_ENCODER: ${VISION_VIDEO_DEPTH_ENCODER:-vitb}
+      VISION_VIDEO_DEPTH_ROOT: ${VISION_VIDEO_DEPTH_ROOT:-/vda}
+      VISION_DEPTH_DEVICE: ${VISION_DEPTH_DEVICE:-auto}
+      VISION_DEPTH_CUDA_FP16: ${VISION_DEPTH_CUDA_FP16:-true}
+      VISION_DEPTH_VISUAL_MAX_M: ${VISION_DEPTH_VISUAL_MAX_M:-12}
+      VISION_INGEST_MAX_FPS: ${VISION_INGEST_MAX_FPS:-0}
+    ports:
+      - "8010:8010"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/health').read()"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 90s
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G

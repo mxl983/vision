@@ -1,0 +1,2 @@
+# ~400MB+ checkpoint — use Git LFS on hosts with file-size limits (e.g. GitHub). Run: git lfs install
+vision_server/models/metric_video_depth_anything_vitb.pth filter=lfs diff=lfs merge=lfs -text
